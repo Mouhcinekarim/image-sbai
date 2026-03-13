@@ -32,7 +32,8 @@ nav{background:var(--white);display:flex;align-items:center;justify-content:spac
 #hero{position:relative;min-height:580px;display:flex;align-items:center;padding:70px 40px;overflow:hidden}
 #hero .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1600&q=85') center/cover no-repeat;filter:brightness(.45)}
 #hero .hero-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,15,15,.75) 50%,transparent 100%)}
-.hero-inner{position:relative;z-index:2;max-width:600px}
+.hero-inner{position:relative;z-index:2;max-width:700px;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.hero-text{flex:1;min-width:280px}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:var(--white);font-family:'Oswald',sans-serif;font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:2px;margin-bottom:20px}
 .hero-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(38px,5vw,62px);line-height:1.05;color:var(--white);text-transform:uppercase;margin-bottom:16px}
 .hero-title span{color:var(--orange)}
@@ -44,6 +45,12 @@ nav{background:var(--white);display:flex;align-items:center;justify-content:spac
 .btn-outline:hover{border-color:var(--white);transform:translateY(-2px)}
 .hero-phone{display:flex;align-items:center;gap:10px;color:var(--white);margin-top:28px;font-size:14px;opacity:.75}
 .hero-phone strong{font-family:'Oswald',sans-serif;font-size:22px;color:var(--orange);font-weight:600}
+
+/* HERO OWNER CARD */
+.hero-owner-card{position:relative;z-index:2;flex-shrink:0;text-align:center}
+.hero-owner-photo{width:160px;height:160px;border-radius:50%;border:4px solid var(--orange);object-fit:cover;object-position:top;display:block;box-shadow:0 0 0 6px rgba(232,80,10,.25),0 8px 32px rgba(0,0,0,.5)}
+.hero-owner-name{font-family:'Oswald',sans-serif;font-weight:700;font-size:18px;color:var(--white);margin-top:12px;letter-spacing:.04em}
+.hero-owner-title{font-size:12px;color:var(--orange);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
 
 /* TRUST STRIP */
 .trust-strip{background:var(--orange);display:grid;grid-template-columns:repeat(4,1fr)}
@@ -72,13 +79,15 @@ nav{background:var(--white);display:flex;align-items:center;justify-content:spac
 .svc-desc{font-size:13px;color:var(--gray);line-height:1.7}
 .svc-more{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;color:var(--orange);letter-spacing:.04em;text-transform:uppercase}
 
-/* ABOUT — SPLIT WITH REAL PHOTO */
+/* ABOUT — SPLIT WITH OWNER PHOTO */
 #about{background:var(--gray-light);display:grid;grid-template-columns:1fr 1fr}
-.about-img-wrap{position:relative;overflow:hidden;min-height:500px}
-.about-img-wrap img{width:100%;height:100%;object-fit:cover}
-.about-img-badge{position:absolute;bottom:28px;left:28px;background:var(--orange);color:var(--white);padding:16px 20px;border-radius:4px}
+.about-img-wrap{position:relative;overflow:hidden;min-height:500px;background:var(--dark2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px}
+.about-owner-photo{width:260px;height:300px;object-fit:cover;object-position:top center;border-radius:12px;border:5px solid var(--orange);box-shadow:0 12px 40px rgba(0,0,0,.35);display:block}
+.about-img-badge{background:var(--orange);color:var(--white);padding:16px 20px;border-radius:4px;margin-top:24px;text-align:center}
 .about-img-badge .num{font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;line-height:1}
 .about-img-badge .lbl{font-size:12px;opacity:.85;margin-top:4px}
+.about-owner-name-tag{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--white);margin-top:16px;letter-spacing:.04em}
+.about-owner-role{font-size:13px;color:var(--orange);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
 .about-content{padding:60px 50px;display:flex;flex-direction:column;justify-content:center}
 .about-content p{font-size:15px;color:var(--gray);line-height:1.8;margin-bottom:14px}
 .about-checks{margin:20px 0 28px;display:flex;flex-direction:column;gap:10px}
@@ -102,7 +111,6 @@ nav{background:var(--white);display:flex;align-items:center;justify-content:spac
 .ba-label.before{background:rgba(0,0,0,.7);color:var(--white)}
 .ba-label.after{background:var(--orange);color:var(--white)}
 .ba-divider{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--orange);z-index:2;transform:translateX(-50%)}
-.ba-divider::before{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--orange);color:var(--white);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .ba-caption{background:rgba(255,255,255,.05);padding:14px 16px;font-size:13px;color:rgba(255,255,255,.7)}
 .ba-caption strong{color:var(--orange);font-family:'Oswald',sans-serif;font-weight:600;font-size:14px}
 
@@ -125,6 +133,13 @@ nav{background:var(--white);display:flex;align-items:center;justify-content:spac
 .cd-icon{width:42px;height:42px;min-width:42px;background:rgba(255,255,255,.15);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px}
 .cd-text strong{display:block;font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.04em;margin-bottom:2px}
 .cd-text span{font-size:13px;opacity:.8}
+
+/* CONTACT OWNER MINI CARD */
+.contact-owner-mini{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.12);border-radius:8px;padding:14px 16px;margin-bottom:24px}
+.contact-owner-mini img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid rgba(255,255,255,.5)}
+.contact-owner-mini-text strong{display:block;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.04em}
+.contact-owner-mini-text span{font-size:12px;opacity:.8}
+
 .contact-right{padding:60px 50px}
 .contact-right h3{font-family:'Oswald',sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;color:var(--dark);margin-bottom:24px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
@@ -140,6 +155,9 @@ nav{background:var(--white);display:flex;align-items:center;justify-content:spac
 footer{background:var(--dark2);color:rgba(255,255,255,.5);display:flex;justify-content:space-between;align-items:center;padding:20px 40px;font-size:13px}
 .footer-logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:18px;color:var(--white)}
 .footer-logo span{color:var(--orange)}
+.footer-owner{display:flex;align-items:center;gap:10px}
+.footer-owner img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--orange)}
+.footer-owner span{color:rgba(255,255,255,.7);font-size:13px}
 
 @media(max-width:900px){
   .trust-strip,.services-grid,.why-grid,.ba-grid{grid-template-columns:1fr 1fr}
@@ -149,6 +167,7 @@ footer{background:var(--dark2);color:rgba(255,255,255,.5);display:flex;justify-c
   #hero,#services,#why,#gallery{padding:50px 20px}
   .contact-left,.contact-right{padding:40px 22px}
   footer{flex-direction:column;gap:8px;text-align:center;padding:20px}
+  .hero-owner-card{display:none}
 }
 </style>
 </head>
@@ -158,7 +177,7 @@ footer{background:var(--dark2);color:rgba(255,255,255,.5);display:flex;justify-c
 <div class="topbar">
   <div class="topbar-left">
     <span>📍 Your City, Region</span>
-    <span>✉️ info@voltpro.com</span>
+    <span>✉️ imad@voltpro.com</span>
   </div>
   <a href="tel:+15550123456" class="tb-phone">📞 (555) 012-3456</a>
 </div>
@@ -176,19 +195,27 @@ footer{background:var(--dark2);color:rgba(255,255,255,.5);display:flex;justify-c
   <a href="tel:+15550123456" class="nav-call">📞 Free Quote</a>
 </nav>
 
-<!-- HERO — real photo background -->
+<!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-inner">
-    <div class="hero-badge">⚡ Licensed & Certified Electricians</div>
-    <h1 class="hero-title">Expert<br/>Electrical<br/><span>Services</span></h1>
-    <p class="hero-sub">Residential and commercial electrical installations, repairs, and emergencies. Fast response, transparent pricing, quality guaranteed.</p>
-    <div class="hero-actions">
-      <button class="btn-orange" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Quote</button>
-      <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Our Services</button>
+    <div class="hero-text">
+      <div class="hero-badge">⚡ Licensed & Certified Electricians</div>
+      <h1 class="hero-title">Expert<br/>Electrical<br/><span>Services</span></h1>
+      <p class="hero-sub">Residential and commercial electrical installations, repairs, and emergencies. Fast response, transparent pricing, quality guaranteed.</p>
+      <div class="hero-actions">
+        <button class="btn-orange" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Quote</button>
+        <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Our Services</button>
+      </div>
+      <div class="hero-phone"><span>Call us now:</span><strong>(555) 012-3456</strong></div>
     </div>
-    <div class="hero-phone"><span>Call us now:</span><strong>(555) 012-3456</strong></div>
+    <!-- OWNER PHOTO IN HERO -->
+    <div class="hero-owner-card">
+      <img src="/mnt/user-data/uploads/1773365856963_image.png" alt="Imad Sbai" class="hero-owner-photo"/>
+      <div class="hero-owner-name">Imad Sbai</div>
+      <div class="hero-owner-title">Master Electrician & Founder</div>
+    </div>
   </div>
 </section>
 
@@ -200,91 +227,45 @@ footer{background:var(--dark2);color:rgba(255,255,255,.5);display:flex;justify-c
   <div class="trust-item"><div class="trust-icon">✅</div><div class="trust-text"><strong>2-Year Warranty</strong><span>On all work and materials</span></div></div>
 </div>
 
-<!-- SERVICES — with photos -->
+<!-- SERVICES -->
 <section id="services">
   <div class="section-tag">What we do</div>
   <div class="section-title">Our <span>Electrical</span> Services</div>
   <div class="section-line"></div>
   <div class="services-grid">
     <div class="service-card">
-      <div class="svc-img">
-        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Residential wiring"/>
-        <div class="svc-img-overlay"></div>
-      </div>
-      <div class="svc-body">
-        <div class="svc-icon">🏠</div>
-        <div class="svc-title">Residential Wiring</div>
-        <p class="svc-desc">Complete home wiring, outlet installation, panel upgrades, and rewiring for safe modern homes.</p>
-        <span class="svc-more">Learn more →</span>
-      </div>
+      <div class="svc-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Residential wiring"/><div class="svc-img-overlay"></div></div>
+      <div class="svc-body"><div class="svc-icon">🏠</div><div class="svc-title">Residential Wiring</div><p class="svc-desc">Complete home wiring, outlet installation, panel upgrades, and rewiring for safe modern homes.</p><span class="svc-more">Learn more →</span></div>
     </div>
     <div class="service-card">
-      <div class="svc-img">
-        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Commercial electrical"/>
-        <div class="svc-img-overlay"></div>
-      </div>
-      <div class="svc-body">
-        <div class="svc-icon">🏢</div>
-        <div class="svc-title">Commercial Electrical</div>
-        <p class="svc-desc">Office fit-outs, industrial installations, three-phase power, and commercial maintenance.</p>
-        <span class="svc-more">Learn more →</span>
-      </div>
+      <div class="svc-img"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Commercial electrical"/><div class="svc-img-overlay"></div></div>
+      <div class="svc-body"><div class="svc-icon">🏢</div><div class="svc-title">Commercial Electrical</div><p class="svc-desc">Office fit-outs, industrial installations, three-phase power, and commercial maintenance.</p><span class="svc-more">Learn more →</span></div>
     </div>
     <div class="service-card">
-      <div class="svc-img">
-        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="Panel repair"/>
-        <div class="svc-img-overlay"></div>
-      </div>
-      <div class="svc-body">
-        <div class="svc-icon">🔧</div>
-        <div class="svc-title">Panel & Breaker Repair</div>
-        <p class="svc-desc">Upgrade outdated panels, replace faulty breakers, full compliance with safety codes.</p>
-        <span class="svc-more">Learn more →</span>
-      </div>
+      <div class="svc-img"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="Panel repair"/><div class="svc-img-overlay"></div></div>
+      <div class="svc-body"><div class="svc-icon">🔧</div><div class="svc-title">Panel & Breaker Repair</div><p class="svc-desc">Upgrade outdated panels, replace faulty breakers, full compliance with safety codes.</p><span class="svc-more">Learn more →</span></div>
     </div>
     <div class="service-card">
-      <div class="svc-img">
-        <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=600&q=80" alt="Lighting"/>
-        <div class="svc-img-overlay"></div>
-      </div>
-      <div class="svc-body">
-        <div class="svc-icon">💡</div>
-        <div class="svc-title">Lighting Installation</div>
-        <p class="svc-desc">Indoor/outdoor lighting, LED upgrades, smart lighting systems, ceiling fan installation.</p>
-        <span class="svc-more">Learn more →</span>
-      </div>
+      <div class="svc-img"><img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=600&q=80" alt="Lighting"/><div class="svc-img-overlay"></div></div>
+      <div class="svc-body"><div class="svc-icon">💡</div><div class="svc-title">Lighting Installation</div><p class="svc-desc">Indoor/outdoor lighting, LED upgrades, smart lighting systems, ceiling fan installation.</p><span class="svc-more">Learn more →</span></div>
     </div>
     <div class="service-card">
-      <div class="svc-img">
-        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80" alt="EV charger"/>
-        <div class="svc-img-overlay"></div>
-      </div>
-      <div class="svc-body">
-        <div class="svc-icon">🔌</div>
-        <div class="svc-title">EV Charger Setup</div>
-        <p class="svc-desc">Level 1 & Level 2 home EV charger installation, fully permitted and code-compliant.</p>
-        <span class="svc-more">Learn more →</span>
-      </div>
+      <div class="svc-img"><img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80" alt="EV charger"/><div class="svc-img-overlay"></div></div>
+      <div class="svc-body"><div class="svc-icon">🔌</div><div class="svc-title">EV Charger Setup</div><p class="svc-desc">Level 1 & Level 2 home EV charger installation, fully permitted and code-compliant.</p><span class="svc-more">Learn more →</span></div>
     </div>
     <div class="service-card">
-      <div class="svc-img">
-        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Safety inspection"/>
-        <div class="svc-img-overlay"></div>
-      </div>
-      <div class="svc-body">
-        <div class="svc-icon">🚨</div>
-        <div class="svc-title">Safety Inspections</div>
-        <p class="svc-desc">Comprehensive electrical inspections, smoke detector setup, compliance certificates.</p>
-        <span class="svc-more">Learn more →</span>
-      </div>
+      <div class="svc-img"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Safety inspection"/><div class="svc-img-overlay"></div></div>
+      <div class="svc-body"><div class="svc-icon">🚨</div><div class="svc-title">Safety Inspections</div><p class="svc-desc">Comprehensive electrical inspections, smoke detector setup, compliance certificates.</p><span class="svc-more">Learn more →</span></div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT — real team photo -->
+<!-- ABOUT — IMAD SBAI PHOTO -->
 <section id="about">
   <div class="about-img-wrap">
-    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80" alt="Our electrician team"/>
+    <img src="/mnt/user-data/uploads/1773365856963_image.png" alt="Imad Sbai — Master Electrician" class="about-owner-photo"/>
+    <div class="about-owner-name-tag">Imad Sbai</div>
+    <div class="about-owner-role">Master Electrician & Founder</div>
     <div class="about-img-badge">
       <div class="num">12+</div>
       <div class="lbl">Years of experience</div>
@@ -292,12 +273,12 @@ footer{background:var(--dark2);color:rgba(255,255,255,.5);display:flex;justify-c
   </div>
   <div class="about-content">
     <div class="section-tag">Who we are</div>
-    <div class="section-title">Trusted <span>Local</span> Electricians</div>
+    <div class="section-title">Meet <span>Imad Sbai</span></div>
     <div class="section-line"></div>
-    <p>VoltPro has been serving homeowners and businesses for over 12 years. Our certified team brings deep technical knowledge and a commitment to honest, professional service.</p>
-    <p>Every job, big or small, is treated with the same care and precision. We show up on time, work cleanly, and leave your space better than we found it.</p>
+    <p>Hi, I'm Imad Sbai — founder and master electrician at VoltPro. With over 12 years of hands-on experience, I've built this company on one simple principle: do the job right, every time.</p>
+    <p>Whether it's a small repair or a full commercial installation, every job gets my personal attention and the same high standard of work.</p>
     <div class="about-checks">
-      <div class="check-row">Fully licensed, bonded, and insured electricians</div>
+      <div class="check-row">Fully licensed, bonded, and insured electrician</div>
       <div class="check-row">Transparent quotes — price agreed before work begins</div>
       <div class="check-row">All work backed by a 2-year workmanship guarantee</div>
       <div class="check-row">Up to code with all local electrical regulations</div>
@@ -318,56 +299,32 @@ footer{background:var(--dark2);color:rgba(255,255,255,.5);display:flex;justify-c
   <div class="ba-grid">
     <div class="ba-card">
       <div class="ba-imgs">
-        <div class="ba-side">
-          <img src="https://images.unsplash.com/photo-1545259742-f4e03ff5d15c?w=500&q=75" alt="Before panel"/>
-          <span class="ba-label before">Before</span>
-        </div>
-        <div class="ba-side">
-          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&q=75" alt="After panel"/>
-          <span class="ba-label after">After</span>
-        </div>
+        <div class="ba-side"><img src="https://images.unsplash.com/photo-1545259742-f4e03ff5d15c?w=500&q=75" alt="Before panel"/><span class="ba-label before">Before</span></div>
+        <div class="ba-side"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&q=75" alt="After panel"/><span class="ba-label after">After</span></div>
         <div class="ba-divider"></div>
       </div>
       <div class="ba-caption"><strong>Panel Upgrade</strong> — Old fuse box replaced with modern 200A breaker panel</div>
     </div>
     <div class="ba-card">
       <div class="ba-imgs">
-        <div class="ba-side">
-          <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&q=75" alt="Before wiring"/>
-          <span class="ba-label before">Before</span>
-        </div>
-        <div class="ba-side">
-          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=75" alt="After wiring"/>
-          <span class="ba-label after">After</span>
-        </div>
+        <div class="ba-side"><img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&q=75" alt="Before wiring"/><span class="ba-label before">Before</span></div>
+        <div class="ba-side"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=75" alt="After wiring"/><span class="ba-label after">After</span></div>
         <div class="ba-divider"></div>
       </div>
       <div class="ba-caption"><strong>Full Rewire</strong> — Complete residential rewiring with updated outlets and switches</div>
     </div>
     <div class="ba-card">
       <div class="ba-imgs">
-        <div class="ba-side">
-          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=500&q=75" alt="Before lighting"/>
-          <span class="ba-label before">Before</span>
-        </div>
-        <div class="ba-side">
-          <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=500&q=75" alt="After lighting"/>
-          <span class="ba-label after">After</span>
-        </div>
+        <div class="ba-side"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=500&q=75" alt="Before lighting"/><span class="ba-label before">Before</span></div>
+        <div class="ba-side"><img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=500&q=75" alt="After lighting"/><span class="ba-label after">After</span></div>
         <div class="ba-divider"></div>
       </div>
       <div class="ba-caption"><strong>LED Upgrade</strong> — Full office lighting replaced with energy-efficient LED system</div>
     </div>
     <div class="ba-card">
       <div class="ba-imgs">
-        <div class="ba-side">
-          <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=500&q=75" alt="Before commercial"/>
-          <span class="ba-label before">Before</span>
-        </div>
-        <div class="ba-side">
-          <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=500&q=75" alt="After EV charger"/>
-          <span class="ba-label after">After</span>
-        </div>
+        <div class="ba-side"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=500&q=75" alt="Before commercial"/><span class="ba-label before">Before</span></div>
+        <div class="ba-side"><img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=500&q=75" alt="After EV charger"/><span class="ba-label after">After</span></div>
         <div class="ba-divider"></div>
       </div>
       <div class="ba-caption"><strong>EV Charger Install</strong> — Level 2 home charger installed with dedicated circuit</div>
@@ -382,7 +339,7 @@ footer{background:var(--dark2);color:rgba(255,255,255,.5);display:flex;justify-c
   <div class="section-line"></div>
   <div class="why-grid">
     <div class="why-card"><div class="why-icon">⚡</div><div class="why-title">Fast Response</div><p class="why-desc">Emergency calls answered within 30 minutes. Same-day service available for urgent situations.</p></div>
-    <div class="why-card"><div class="why-icon">💬</div><div class="why-title">Clear Communication</div><p class="why-desc">We explain everything in plain language. You know exactly what we're doing and what it costs.</p></div>
+    <div class="why-card"><div class="why-icon">💬</div><div class="why-title">Clear Communication</div><p class="why-desc">Imad explains everything in plain language. You know exactly what we're doing and what it costs.</p></div>
     <div class="why-card"><div class="why-icon">🏆</div><div class="why-title">Quality Guaranteed</div><p class="why-desc">Every installation and repair is backed by our 2-year workmanship warranty and full insurance.</p></div>
     <div class="why-card"><div class="why-icon">📋</div><div class="why-title">Fully Compliant</div><p class="why-desc">All work meets national and local codes. We handle permits and inspections for you.</p></div>
   </div>
@@ -391,12 +348,20 @@ footer{background:var(--dark2);color:rgba(255,255,255,.5);display:flex;justify-c
 <!-- CONTACT -->
 <section id="contact">
   <div class="contact-left">
+    <!-- OWNER MINI CARD IN CONTACT -->
+    <div class="contact-owner-mini">
+      <img src="/mnt/user-data/uploads/1773365856963_image.png" alt="Imad Sbai"/>
+      <div class="contact-owner-mini-text">
+        <strong>Imad Sbai</strong>
+        <span>Master Electrician & Founder</span>
+      </div>
+    </div>
     <div class="section-tag" style="color:rgba(255,255,255,.7)">Get in touch</div>
     <div class="section-title">Contact Us</div>
     <div class="section-line"></div>
-    <p>Call us for a free, no-obligation estimate. Available 7 days a week — 24/7 for emergencies.</p>
+    <p>Call Imad directly for a free, no-obligation estimate. Available 7 days a week — 24/7 for emergencies.</p>
     <div class="contact-detail"><div class="cd-icon">📞</div><div class="cd-text"><strong>(555) 012-3456</strong><span>Available 24/7 for emergencies</span></div></div>
-    <div class="contact-detail"><div class="cd-icon">✉️</div><div class="cd-text"><strong>info@voltpro.com</strong><span>We reply within 2 hours</span></div></div>
+    <div class="contact-detail"><div class="cd-icon">✉️</div><div class="cd-text"><strong>imad@voltpro.com</strong><span>We reply within 2 hours</span></div></div>
     <div class="contact-detail"><div class="cd-icon">📍</div><div class="cd-text"><strong>Your City, Region</strong><span>Serving a 40-mile radius</span></div></div>
     <div class="contact-detail"><div class="cd-icon">🕐</div><div class="cd-text"><strong>Mon–Sat: 8:00–20:00</strong><span>Sunday: Emergency only</span></div></div>
   </div>
@@ -430,7 +395,10 @@ footer{background:var(--dark2);color:rgba(255,255,255,.5);display:flex;justify-c
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">VOLT<span>PRO</span> Electrical</div>
-  <div>© 2026 VoltPro · Licensed & Insured · All rights reserved</div>
+  <div class="footer-owner">
+    <img src="/mnt/user-data/uploads/1773365856963_image.png" alt="Imad Sbai"/>
+    <span>© 2026 Imad Sbai · VoltPro · Licensed & Insured</span>
+  </div>
   <div>📞 (555) 012-3456</div>
 </footer>
 
